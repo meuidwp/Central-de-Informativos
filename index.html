@@ -5,7 +5,9 @@
 <script src="dados/informativos.js?v=4"></script><script src="js/cartao.js?v=4"></script>
 <script>
 const grade=document.getElementById("grade");
-grade.innerHTML=INFORMATIVOS.map(d=>`<article class="lista-item" data-nome="${esc(d.nome.toLowerCase())}"><div class="cartao-wrap">${cartao(d)}</div><h3>${esc(d.nome)}</h3><a href="card.html?id=${d.id}">Abrir</a><a class="sec" href="card.html?id=${d.id}&imprimir=1">Imprimir</a></article>`).join("");
+const item=d=>`<article class="lista-item" data-nome="${esc(d.nome.toLowerCase())}"><div class="cartao-wrap">${cartao(d)}</div><h3>${esc(d.nome)}</h3><a href="card.html?id=${d.id}">Abrir</a><a class="sec" href="card.html?id=${d.id}&imprimir=1">Imprimir</a></article>`;
+const grupos={};INFORMATIVOS.forEach(d=>(grupos[d.categoria||"Contatos"]=grupos[d.categoria||"Contatos"]||[]).push(d));
+grade.innerHTML=Object.entries(grupos).map(([g,l])=>`<h2 class="grupo">${esc(g)}</h2>`+l.map(item).join("")).join("");
 aposFontes(()=>ajustar(grade));
 document.getElementById("busca").oninput=e=>grade.querySelectorAll(".lista-item").forEach(a=>a.hidden=!a.dataset.nome.includes(e.target.value.toLowerCase()));
 </script></body></html>

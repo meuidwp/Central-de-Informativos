@@ -128,3 +128,29 @@ body{margin:0;font-family:var(--f-corpo);background:#eef1f5;color:#1d2733}
 .end{margin-top:1.8cqw;font-size:3.2cqw}
 .slogan{margin:1cqw 13cqw 6cqw}
 .slogan.quebra{white-space:normal;font-size:3.9cqw;line-height:1.15}
+
+/* ===== modelo de AGENDAMENTO (campos para escrever à mão) ===== */
+.cab.compacto{padding:3.2cqw 4cqw 2.8cqw 5cqw}
+.cab.compacto .sub{font-size:calc(3.6cqw*var(--e,1))}
+.painel.ag{justify-content:center;gap:calc(2.2cqw*var(--d,1))}
+.dia{align-self:flex-start;background:var(--azul);color:#fff;border-radius:3cqw;padding:1cqw 5cqw;font:800 calc(6cqw*var(--d,1))/1.1 var(--f-titulo);text-transform:uppercase}
+.campo{flex:1 1 0;min-height:calc(15cqw*var(--d,1));max-height:27cqw;background:#fff;border:.3cqw solid #cdd9e6;border-radius:3.5cqw;padding:1.4cqw 3cqw;display:flex;align-items:center;gap:2.4cqw}
+.campo .icone{width:calc(10cqw*var(--d,1));height:calc(10cqw*var(--d,1))}
+.esc{flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column;gap:.6cqw}
+.campo .rot{font-size:calc(3.8cqw*var(--d,1));line-height:1}
+.linha{flex:1;min-height:calc(8cqw*var(--d,1));display:flex;align-items:flex-end;gap:1.2cqw}
+.linha i{display:block;height:100%;border-bottom:.8cqw solid var(--azul-texto)}
+.linha b{font:800 calc(8cqw*var(--d,1))/1 var(--f-titulo);color:var(--azul-texto);padding-bottom:.4cqw}
+.aviso{margin:2.4cqw 4.5cqw 0;background:var(--amarelo);color:var(--azul-texto);border-radius:3cqw;padding:1.5cqw 3cqw;text-align:center}
+.at{font:700 3.1cqw/1.3 var(--f-corpo);white-space:nowrap}
+.ad{font:800 4.4cqw/1.2 var(--f-corpo);text-transform:uppercase;white-space:nowrap}
+.contatos{margin:2cqw 14cqw 0;padding-bottom:4.2cqw;display:flex;flex-direction:column;gap:1cqw}
+.ct{display:flex;align-items:center;gap:2cqw}
+.ct .icone{width:6.4cqw;height:6.4cqw}
+.cn{flex:1;min-width:0;font:800 5.2cqw/1.1 var(--f-titulo);color:#062a5c;white-space:nowrap}
+.grupo{grid-column:1/-1;margin:10px 0 0;font:800 20px var(--f-titulo);color:var(--azul-texto);text-transform:uppercase}
+
+.painel.ag{justify-content:flex-start}
+.at{font-size:calc(3.1cqw*var(--e,1))}
+.ad{font-size:calc(4.4cqw*var(--e,1))}
+.cn{font-size:calc(5.2cqw*var(--e,1))}

@@ -9,7 +9,7 @@
 const p=new URLSearchParams(location.search);
 const d=INFORMATIVOS.find(x=>x.id===p.get("id"))||INFORMATIVOS[0];
 const folha=document.getElementById("folha"),sel=document.getElementById("copias");
-document.title=d.nome;document.getElementById("nome").textContent=d.nome;
+sel.value=String(d.copias||1);document.title=d.nome;document.getElementById("nome").textContent=d.nome;
 folha.style.setProperty("--razao",1);
 function montar(){const n=+sel.value;folha.className="folha c"+n;
   folha.innerHTML=`<div class="copia"><div class="cartao-wrap">${cartao(d)}</div></div>`;ajustar(folha);

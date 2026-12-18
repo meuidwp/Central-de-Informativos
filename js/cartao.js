@@ -11,6 +11,8 @@ const ICONES={
   email:svg('<path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>'),
   horario:svg('<path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>')
 };
+ICONES.calendario=svg('<path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM7 12h5v5H7z"/>');
+ICONES.tecnico=svg('<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>');
 const FAMILIA=`<svg class="familia" viewBox="0 0 200 180"><path d="M12 62L100 10l88 52" fill="none" stroke="#0b4a8a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><rect x="140" y="14" width="16" height="26" rx="3" fill="#0b4a8a"/><circle cx="68" cy="62" r="17" fill="#1b7bc4"/><path d="M38 142V98Q38 80 62 80H80Q98 80 98 100V142Z" fill="#1b7bc4"/><circle cx="130" cy="55" r="18" fill="#3fa535"/><path d="M96 142V90Q96 72 120 72H142Q166 72 166 92V142Z" fill="#3fa535"/><g stroke="#fbfcfd" stroke-width="3"><circle cx="66" cy="112" r="11" fill="#ffc61a"/><path d="M48 142V130Q48 122 66 122Q84 122 84 130V142Z" fill="#ffc61a"/><circle cx="140" cy="106" r="11" fill="#ef4b4b"/><path d="M120 142V128Q120 120 140 120Q160 120 160 128V142Z" fill="#ef4b4b"/></g><path d="M6 138Q100 152 194 138Q150 174 100 174Q40 174 6 138Z" fill="#0b4a8a"/></svg>`;
 const DECO=`<svg class="deco sobre" style="left:0;top:0;width:15cqw" viewBox="0 0 30 30"><path d="M0 0H30Q8 6 0 26Z" fill="#ffc61a"/></svg>
 <svg class="deco" style="right:0;top:27cqw;width:26cqw" viewBox="0 0 60 40"><path d="M60 0C58 24 34 36 0 38C32 28 54 20 60 6Z" fill="#ffc61a"/></svg>
@@ -24,7 +26,7 @@ function cartao(d){
   const local=(c.local||c.pin)?`<div class="div"></div><div class="local" style="--lt:${c.localTam||4.6}">${(sir?SIRENE:svg(PIN)).replace("<svg",sir?'<svg class="g"':"<svg")}${c.local?`<span>${esc(c.local)}</span>`:""}</div>`:"";
   const linhas=c.linhas||[...String(c.titulo||"").split("\n").map(t=>({t})),...(c.destaque?[{t:c.destaque,c:"y"}]:[])];
   const titulos=linhas.map(l=>`<div class="lt${l.c==="y"?" dest":""}"${l.tam?` style="--tam:${l.tam}"`:""}>${esc(l.t)}</div>`).join("");
-  const cab=`<div class="cab"><div class="topo" data-ajuste><div class="bloco" style="--tam:${c.tamanho||9}">${titulos}
+  const cab=`<div class="cab${c.compacto?" compacto":""}"><div class="topo" data-ajuste><div class="bloco" style="--tam:${c.tamanho||9}">${titulos}
     <div class="sublinhado"></div>${c.subtitulo?`<div class="sub${c.subtituloNormal?" normal":""}">${br(c.subtitulo)}</div>`:""}</div>${local}</div>
     ${c.endereco?`<div class="end">${br(c.endereco)}</div>`:""}</div>`;
   const lin=itens.map(i=>{
@@ -36,9 +38,18 @@ function cartao(d){
       <div class="val${cls}${fone?" num":""}" data-ajuste ${i.tamanho?`style="--tam:${i.tamanho}"`:""}>${br(valor)}</div>
       ${i.complemento?`<div class="comp">${br(i.complemento)}</div>`:""}</div></div>`}).join("");
   const lista=(d.lista||[]).length?`<ul class="lista">${d.lista.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+  /* modelo de agendamento: campos para escrever à mão, aviso e contatos */
+  const campos=(d.campos||[]).map(f=>{
+    if(f.tipo==="dia")return `<div class="dia">${esc(f.valor)}</div>`;
+    const ic=f.tipo==="data"?ICONES.calendario:f.tipo==="hora"?ICONES.horario:ICONES.tecnico;
+    const seg=f.tipo==="data"?'<i style="flex:1"></i><b>/</b><i style="flex:1"></i><b>/</b><i style="flex:1.7"></i>':'<i style="flex:1"></i>';
+    return `<div class="campo"><div class="icone">${ic}</div><div class="barra"></div><div class="esc"><div class="rot">${esc(f.rotulo)}</div><div class="linha">${seg}</div></div></div>`}).join("");
+  const a=d.aviso;
+  const aviso=a?`<div class="aviso">${a.texto?`<div class="at" data-ajuste>${esc(a.texto)}</div>`:""}${a.destaque?`<div class="ad" data-ajuste>${esc(a.destaque)}</div>`:""}</div>`:"";
+  const contatos=(d.contatos||[]).length?`<div class="contatos">${d.contatos.map(i=>`<div class="ct"><div class="icone ${i.tipo==="whatsapp"?"zap":""}">${ICONES[i.tipo]}</div><div class="cn" data-ajuste>${esc(i.valor)}</div></div>`).join("")}</div>`:"";
   const rod=(d.rodape||[]).length?`<div class="rodape">${d.rodape.map(r=>`<div class="rl" data-ajuste>${r.rotulo?`<b>${esc(r.rotulo)}</b> `:""}${esc(r.texto)}</div>`).join("")}</div>`:"";
   return `<div class="cartao" style="--razao:1">${DECO}${FAMILIA}${cab}
-    <div class="painel">${d.horario?`<div class="balao">${br(d.horario)}</div>`:""}${lin}${lista}</div>
+    <div class="painel${d.campos?" ag":""}">${d.horario?`<div class="balao">${br(d.horario)}</div>`:""}${campos}${lin}${lista}</div>${aviso}${contatos}
     ${rod}${d.slogan?(d.slogan.length>52?`<div class="slogan quebra">${esc(d.slogan)}</div>`:`<div class="slogan" data-ajuste>${esc(d.slogan)}</div>`):""}</div>`;
 }
 
@@ -46,7 +57,7 @@ function cartao(d){
    1) encolhe linhas largas; 2) reduz o painel (--d) até o conteúdo caber na altura */
 function fitEl(el){let e=1;el.style.setProperty("--e",1);while(el.scrollWidth>el.clientWidth+1&&e>.4){e-=.03;el.style.setProperty("--e",e.toFixed(2))}}
 function ajustar(raiz){
-  raiz.querySelectorAll(".topo,.rl,.slogan[data-ajuste]").forEach(fitEl);
+  raiz.querySelectorAll(".topo,.rl,.slogan[data-ajuste],.at,.ad,.cn").forEach(fitEl);
   raiz.querySelectorAll(".painel").forEach(p=>{
     const vals=()=>p.querySelectorAll(".val").forEach(fitEl), cabe=()=>p.scrollHeight<=p.clientHeight+1;
     p.style.setProperty("--g",1);

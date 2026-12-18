@@ -3,6 +3,7 @@
    cabecalho: titulo ("\n" quebra linha), destaque (linha amarela), subtitulo, endereco, local, pin:true,
               linhas:[{t:"Texto", c:"y"(amarelo), tam:5}] (para controlar cada linha do título)
    itens[].tipo: endereco | telefone | whatsapp | email | horario  (rotulo, valor, complemento)
+   categoria: "Agendamento" agrupa na página inicial; copias: quantas por folha ao abrir a impressão (1, 2, 4, 6 ou 12)
    lista: ["item", ...]   horario: balão azul   rodape: [{rotulo,texto}]   slogan: frase manuscrita no fim
    Blocos que você não preencher simplesmente não aparecem. */
 window.INFORMATIVOS=[
@@ -160,5 +161,42 @@ window.INFORMATIVOS=[
   cabecalho:{titulo:"Programa\nViva Leite", subtitulo:"Inscritos no Cad. Único\n6 meses a 6 anos de idade", subtituloNormal:true},
   lista:["Carteira de Vacinação;","R.G. da mãe e da criança;","Nº NIS da mãe e da criança;","Comp. de residência;","Peso e altura atual da criança."],
   slogan:"Após avaliação social seu pedido será atendido conforme surgimento de vaga."
+}
+
+/* ===== AGENDAMENTO: campos "data", "hora" e "tecnico" são linhas para escrever à mão ===== */
+,{
+  id:"ag-atendimento-acolhida", nome:"Agendamento – Atendimento Acolhida", categoria:"Agendamento", copias:4,
+  cabecalho:{titulo:"Atendimento Acolhida", tamanho:7.5, compacto:true, subtitulo:"CRAS Boiçucanga"},
+  campos:[{tipo:"dia",valor:"Quarta-feira"},{tipo:"data",rotulo:"Data:"},{tipo:"hora",rotulo:"Horário:"}],
+  aviso:{destaque:"Não atenderemos com atraso"},
+  contatos:[{tipo:"telefone",valor:"12 3865-1527 / 12 3865-3807"},{tipo:"whatsapp",valor:"12 3865-1527"}]
+},
+{
+  id:"ag-atendimento-tecnico", nome:"Agendamento – Atendimento Técnico", categoria:"Agendamento", copias:4,
+  cabecalho:{titulo:"Atendimento Técnico", tamanho:7.5, compacto:true, subtitulo:"CRAS Boiçucanga"},
+  campos:[{tipo:"data",rotulo:"Data:"},{tipo:"hora",rotulo:"Horário:"},{tipo:"tecnico",rotulo:"Técnico:"}],
+  aviso:{texto:"Comparecer com 5 minutos de antecedência", destaque:"Não atenderemos com atraso"},
+  contatos:[{tipo:"telefone",valor:"12 3865-1527 / 12 3865-3807"}]
+},
+{
+  id:"ag-reuniao-paif", nome:"Agendamento – Reunião (PAIF)", categoria:"Agendamento", copias:4,
+  cabecalho:{titulo:"Reunião (PAIF)", tamanho:9, compacto:true, subtitulo:"CRAS Boiçucanga"},
+  campos:[{tipo:"data",rotulo:"Data:"},{tipo:"hora",rotulo:"Horário:"},{tipo:"tecnico",rotulo:"Técnico:"}],
+  aviso:{destaque:"Comparecer com 5 minutos de antecedência"},
+  contatos:[{tipo:"telefone",valor:"12 3865-1527 / 12 3892-1568"}]
+},
+{
+  id:"ag-oficina-condicionalidade", nome:"Agendamento – Oficina de Condicionalidade", categoria:"Agendamento", copias:4,
+  cabecalho:{titulo:"Oficina de\nCondicionalidade", tamanho:8, compacto:true, subtitulo:"CRAS Boiçucanga"},
+  campos:[{tipo:"data",rotulo:"Data:"},{tipo:"hora",rotulo:"Horário:"}],
+  aviso:{texto:"Comparecer com 15 minutos de antecedência", destaque:"Não atenderemos com atraso"},
+  contatos:[{tipo:"telefone",valor:"12 3865-1527 / 12 3865-3807"}]
+},
+{
+  id:"ag-oficina-beneficio-eventual", nome:"Agendamento – Oficina de Benefício Eventual", categoria:"Agendamento", copias:4,
+  cabecalho:{titulo:"Oficina de\nBenefício Eventual", tamanho:8, compacto:true, subtitulo:"CRAS Boiçucanga"},
+  campos:[{tipo:"data",rotulo:"Data:"},{tipo:"hora",rotulo:"Horário:"}],
+  aviso:{texto:"Comparecer com 15 minutos de antecedência", destaque:"Não atenderemos com atraso"},
+  contatos:[{tipo:"telefone",valor:"12 3865-1527 / 12 3865-3807"}]
 }
 ];
