@@ -18,27 +18,31 @@ const DECO=`<svg class="deco sobre" style="left:0;top:0;width:15cqw" viewBox="0 
 <svg class="deco" style="right:0;bottom:0;width:12cqw" viewBox="0 0 40 60"><path d="M40 4C26 6 16 16 16 30C30 28 40 18 40 4Z" fill="#3fa535"/><path d="M40 26C28 26 20 34 22 46C34 46 42 38 40 26Z" fill="#ffc61a"/><path d="M40 50C30 46 18 52 14 60H40Z" fill="#0b4a8a"/></svg>
 <svg class="deco" style="left:50%;margin-left:-17cqw;bottom:1cqw;width:34cqw" viewBox="0 0 100 12"><path d="M0 10Q50 -2 100 8Q50 4 0 10Z" fill="#ffc61a"/></svg>`;
 
+const SIRENE=svg('<path d="M6 18v-4a6 6 0 0 1 12 0v4zM11 2h2v3h-2zM3.5 5.2l1.4-1.4 2.1 2.1-1.4 1.4zM20.5 5.2l-1.4-1.4-2.1 2.1 1.4 1.4zM4 19h16v2.5H4z"/>');
 function cartao(d){
-  const c=d.cabecalho||{}, itens=d.itens||[];
-  const local=(c.local||c.pin)?`<div class="div"></div><div class="local">${svg(PIN)}${c.local?`<span>${esc(c.local)}</span>`:""}</div>`:"";
-  const cab=`<div class="cab"><div class="topo" data-ajuste><div class="bloco" style="--tam:${c.tamanho||9}">
-    <div class="lt">${esc(c.titulo)}</div>${c.destaque?`<div class="lt dest">${esc(c.destaque)}</div>`:""}
-    <div class="sublinhado"></div>${c.subtitulo?`<div class="sub">${br(c.subtitulo)}</div>`:""}</div>${local}</div>
+  const c=d.cabecalho||{}, itens=d.itens||[], sir=c.icone==="sirene";
+  const local=(c.local||c.pin)?`<div class="div"></div><div class="local" style="--lt:${c.localTam||4.6}">${(sir?SIRENE:svg(PIN)).replace("<svg",sir?'<svg class="g"':"<svg")}${c.local?`<span>${esc(c.local)}</span>`:""}</div>`:"";
+  const linhas=c.linhas||[...String(c.titulo||"").split("\n").map(t=>({t})),...(c.destaque?[{t:c.destaque,c:"y"}]:[])];
+  const titulos=linhas.map(l=>`<div class="lt${l.c==="y"?" dest":""}"${l.tam?` style="--tam:${l.tam}"`:""}>${esc(l.t)}</div>`).join("");
+  const cab=`<div class="cab"><div class="topo" data-ajuste><div class="bloco" style="--tam:${c.tamanho||9}">${titulos}
+    <div class="sublinhado"></div>${c.subtitulo?`<div class="sub${c.subtituloNormal?" normal":""}">${br(c.subtitulo)}</div>`:""}</div>${local}</div>
     ${c.endereco?`<div class="end">${br(c.endereco)}</div>`:""}</div>`;
-  const linhas=itens.map(i=>{
-    const multi=i.tipo==="endereco";
+  const lin=itens.map(i=>{
+    const cls=i.estilo==="destaque"?" caixa":(i.estilo==="texto"||["endereco","email","horario"].includes(i.tipo))?" texto":"";
     return `<div class="item"><div class="icone ${i.tipo==="whatsapp"?"zap":""}">${ICONES[i.tipo]||ICONES.endereco}</div><div class="barra"></div><div class="txt">
       ${i.rotulo?`<div class="rot">${esc(i.rotulo)}</div>`:""}
-      <div class="val ${multi?"multi":""}" ${multi?"":"data-ajuste"} ${i.tamanho?`style="--tam:${i.tamanho}"`:""}>${br(i.valor)}</div>
-      ${i.complemento?`<div class="comp">${esc(i.complemento)}</div>`:""}</div></div>`}).join("");
+      <div class="val${cls}" data-ajuste ${i.tamanho?`style="--tam:${i.tamanho}"`:""}>${br(i.valor)}</div>
+      ${i.complemento?`<div class="comp">${br(i.complemento)}</div>`:""}</div></div>`}).join("");
+  const lista=(d.lista||[]).length?`<ul class="lista">${d.lista.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
   const rod=(d.rodape||[]).length?`<div class="rodape">${d.rodape.map(r=>`<div class="rl" data-ajuste>${r.rotulo?`<b>${esc(r.rotulo)}</b> `:""}${esc(r.texto)}</div>`).join("")}</div>`:"";
   return `<div class="cartao" style="--razao:${d.formato==="paisagem"?1.25:1}">${DECO}${FAMILIA}${cab}
-    <div class="painel">${d.horario?`<div class="balao">${br(d.horario)}</div>`:""}${linhas}</div>
-    ${rod}${d.slogan?`<div class="slogan">${esc(d.slogan)}</div>`:""}</div>`;
+    <div class="painel">${d.horario?`<div class="balao">${br(d.horario)}</div>`:""}${lin}${lista}</div>
+    ${rod}${d.slogan?`<div class="slogan" data-ajuste>${esc(d.slogan)}</div>`:""}</div>`;
 }
 
 /* reduz o texto que não couber na linha (telefones longos, títulos etc.) */
 function ajustar(raiz){
+  raiz.querySelectorAll(".painel").forEach(p=>{p.classList.remove("densa");if(p.scrollHeight>p.clientHeight+1)p.classList.add("densa")});
   raiz.querySelectorAll("[data-ajuste]").forEach(el=>{
     let e=1;el.style.setProperty("--e",1);
     while(el.scrollWidth>el.clientWidth+1&&e>.4){e-=.03;el.style.setProperty("--e",e.toFixed(2))}
