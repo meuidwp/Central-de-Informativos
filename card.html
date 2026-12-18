@@ -1,10 +1,10 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Informativo</title><link rel="stylesheet" href="css/estilo.css"></head><body>
+<title>Informativo</title><link rel="stylesheet" href="css/estilo.css?v=4"></head><body>
 <div class="topo-site nao-imprimir"><a href="index.html">← Todos</a><h1 id="nome"></h1>
 <select id="copias"><option value="1">1 por folha</option><option value="2">2 por folha (meia folha)</option><option value="4">4 por folha</option><option value="6">6 por folha (2 × 3)</option><option value="12">12 por folha (3 colunas × 4 linhas)</option></select>
 <button id="imprimir">Imprimir</button></div>
 <div class="folha c1" id="folha"></div>
-<script src="dados/informativos.js"></script><script src="js/cartao.js"></script>
+<script src="dados/informativos.js?v=4"></script><script src="js/cartao.js?v=4"></script>
 <script>
 const p=new URLSearchParams(location.search);
 const d=INFORMATIVOS.find(x=>x.id===p.get("id"))||INFORMATIVOS[0];

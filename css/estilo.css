@@ -115,3 +115,16 @@ body{margin:0;font-family:var(--f-corpo);background:#eef1f5;color:#1d2733}
   .folha.c12{grid-template-columns:repeat(3,auto)}
   .folha.c12 .cartao-wrap{width:min(62mm,calc(62mm*var(--razao,1)))}
 }
+
+/* ===== números de contato: grandes e com prioridade ===== */
+.painel{--dn:calc(.5 + .5*var(--d,1))}
+.val.num{--tam:8.8;color:#062a5c;font-weight:800;font-size:calc(var(--tam,8.8)*1cqw*var(--e,1)*var(--dn,1))}
+.item.n .rot{font-size:calc(3.2cqw*var(--d,1));margin-bottom:.4cqw}
+
+/* ===== v4: números maiores, cabeçalho enxuto, frase longa ===== */
+.val.num{font-size:calc(var(--tam,8.8)*1cqw*var(--e,1)*var(--dn,1)*var(--g,1))}
+.balao{font-size:calc(3.6cqw*var(--dn,1))}
+.cab{padding:4cqw 4cqw 3.5cqw 5cqw}
+.end{margin-top:1.8cqw;font-size:3.2cqw}
+.slogan{margin:1cqw 13cqw 6cqw}
+.slogan.quebra{white-space:normal;font-size:3.9cqw;line-height:1.15}

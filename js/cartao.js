@@ -29,29 +29,33 @@ function cartao(d){
     ${c.endereco?`<div class="end">${br(c.endereco)}</div>`:""}</div>`;
   const lin=itens.map(i=>{
     const cls=i.estilo==="destaque"?" caixa":(i.estilo==="texto"||["endereco","email","horario"].includes(i.tipo))?" texto":"";
-    return `<div class="item"><div class="icone ${i.tipo==="whatsapp"?"zap":""}">${ICONES[i.tipo]||ICONES.endereco}</div><div class="barra"></div><div class="txt">
+    const fone=i.tipo==="telefone"||i.tipo==="whatsapp";
+    const valor=fone?String(i.valor).replace(/\s+\/\s+/g,"\n"):i.valor;
+    return `<div class="item${fone?" n":""}"><div class="icone ${i.tipo==="whatsapp"?"zap":""}">${ICONES[i.tipo]||ICONES.endereco}</div><div class="barra"></div><div class="txt">
       ${i.rotulo?`<div class="rot">${esc(i.rotulo)}</div>`:""}
-      <div class="val${cls}" data-ajuste ${i.tamanho?`style="--tam:${i.tamanho}"`:""}>${br(i.valor)}</div>
+      <div class="val${cls}${fone?" num":""}" data-ajuste ${i.tamanho?`style="--tam:${i.tamanho}"`:""}>${br(valor)}</div>
       ${i.complemento?`<div class="comp">${br(i.complemento)}</div>`:""}</div></div>`}).join("");
   const lista=(d.lista||[]).length?`<ul class="lista">${d.lista.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
   const rod=(d.rodape||[]).length?`<div class="rodape">${d.rodape.map(r=>`<div class="rl" data-ajuste>${r.rotulo?`<b>${esc(r.rotulo)}</b> `:""}${esc(r.texto)}</div>`).join("")}</div>`:"";
   return `<div class="cartao" style="--razao:1">${DECO}${FAMILIA}${cab}
     <div class="painel">${d.horario?`<div class="balao">${br(d.horario)}</div>`:""}${lin}${lista}</div>
-    ${rod}${d.slogan?`<div class="slogan" data-ajuste>${esc(d.slogan)}</div>`:""}</div>`;
+    ${rod}${d.slogan?(d.slogan.length>52?`<div class="slogan quebra">${esc(d.slogan)}</div>`:`<div class="slogan" data-ajuste>${esc(d.slogan)}</div>`):""}</div>`;
 }
 
 /* Ajusta cada informativo para o texto caber sem sobrepor:
    1) encolhe linhas largas; 2) reduz o painel (--d) até o conteúdo caber na altura */
 function fitEl(el){let e=1;el.style.setProperty("--e",1);while(el.scrollWidth>el.clientWidth+1&&e>.4){e-=.03;el.style.setProperty("--e",e.toFixed(2))}}
 function ajustar(raiz){
-  raiz.querySelectorAll(".topo,.rl,.slogan").forEach(fitEl);
+  raiz.querySelectorAll(".topo,.rl,.slogan[data-ajuste]").forEach(fitEl);
   raiz.querySelectorAll(".painel").forEach(p=>{
+    const vals=()=>p.querySelectorAll(".val").forEach(fitEl), cabe=()=>p.scrollHeight<=p.clientHeight+1;
+    p.style.setProperty("--g",1);
     let d=1;
-    for(;;){
-      p.style.setProperty("--d",d.toFixed(2));
-      p.querySelectorAll(".val").forEach(fitEl);
-      if(p.scrollHeight<=p.clientHeight+1||d<=.4)break;
-      d-=.03;
+    for(;;){p.style.setProperty("--d",d.toFixed(2));vals();if(cabe()||d<=.4)break;d-=.03}
+    if(d>=1){ /* sobrou espaço: aumenta os números de contato */
+      let g=1;
+      for(let k=1.06;k<=1.45;k+=.06){p.style.setProperty("--g",k.toFixed(2));vals();if(!cabe())break;g=k}
+      p.style.setProperty("--g",g.toFixed(2));vals();
     }
   });
 }

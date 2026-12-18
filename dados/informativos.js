@@ -18,13 +18,13 @@ window.INFORMATIVOS=[
 },
 {
   id:"agiliza-sao-sebastiao", nome:"Agiliza São Sebastião",
-  cabecalho:{titulo:"Agiliza São", destaque:"Sebastião", pin:true, endereco:"Avenida Guarda Mor Lobo Viana,\n335, Centro, São Sebastião"},
+  cabecalho:{titulo:"Agiliza São", destaque:"Sebastião", tamanho:8, pin:true, endereco:"Avenida Guarda Mor Lobo Viana,\n335, Centro, São Sebastião"},
   horario:"segunda a sexta-feira,\ndas 9h às 16h30",
   itens:[
     {tipo:"telefone", rotulo:"Telefones:", valor:"(12) 3891-3419 / 3891-3422"},
     {tipo:"whatsapp", rotulo:"WhatsApp:", valor:"(12) 99112-0361"}
   ],
-  rodape:[{rotulo:"E-mail:", texto:"agiliza-pmss@saosebastiao.sp.gov.br"},{texto:"segunda a sexta-feira, das 9h às 16h30"}]
+  rodape:[{rotulo:"E-mail:", texto:"agiliza-pmss@saosebastiao.sp.gov.br"}]
 },
 {
   id:"cadastro-unico", nome:"Cadastro Único (Centro)",
@@ -34,7 +34,7 @@ window.INFORMATIVOS=[
     {tipo:"telefone", rotulo:"Telefone:", valor:"12 3893-2111"},
     {tipo:"whatsapp", rotulo:"WhatsApp:", valor:"12 99211-7483"}
   ],
-  slogan:"CRAS, juntos por uma comunidade mais forte!"
+  slogan:"Cadastro Único, juntos por uma comunidade mais forte!"
 },
 {
   id:"caps-ad", nome:"CAPS AD – Canto do Mar",
@@ -53,7 +53,8 @@ window.INFORMATIVOS=[
     {tipo:"endereco", valor:"R. Canto Sul,\n25 São Sebastião SP"},
     {tipo:"telefone", rotulo:"Telefone:", valor:"12 3863 1431 / 12 3865 1268"},
     {tipo:"whatsapp", rotulo:"WhatsApp:", valor:"12 97409 8066"}
-  ]
+  ],
+  slogan:"Conselho Tutelar, juntos por uma comunidade mais forte!"
 },
 {
   id:"creas-sul", nome:"CREAS Sul",

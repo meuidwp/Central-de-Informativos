@@ -1,8 +1,8 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Informativos para impressão</title><link rel="stylesheet" href="css/estilo.css"></head><body>
+<title>Informativos para impressão</title><link rel="stylesheet" href="css/estilo.css?v=4"></head><body>
 <div class="topo-site"><h1>Informativos</h1><input id="busca" type="search" placeholder="Buscar…"></div>
 <main class="grade" id="grade"></main>
-<script src="dados/informativos.js"></script><script src="js/cartao.js"></script>
+<script src="dados/informativos.js?v=4"></script><script src="js/cartao.js?v=4"></script>
 <script>
 const grade=document.getElementById("grade");
 grade.innerHTML=INFORMATIVOS.map(d=>`<article class="lista-item" data-nome="${esc(d.nome.toLowerCase())}"><div class="cartao-wrap">${cartao(d)}</div><h3>${esc(d.nome)}</h3><a href="card.html?id=${d.id}">Abrir</a><a class="sec" href="card.html?id=${d.id}&imprimir=1">Imprimir</a></article>`).join("");
