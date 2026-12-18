@@ -1,0 +1,19 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informativo</title><link rel="stylesheet" href="css/estilo.css"></head><body>
+<div class="topo-site nao-imprimir"><a href="index.html">← Todos</a><h1 id="nome"></h1>
+<select id="copias"><option value="1">1 por folha</option><option value="2">2 por folha (meia folha)</option><option value="4">4 por folha</option></select>
+<button id="imprimir">Imprimir</button></div>
+<div class="folha c1" id="folha"></div>
+<script src="dados/informativos.js"></script><script src="js/cartao.js"></script>
+<script>
+const p=new URLSearchParams(location.search);
+const d=INFORMATIVOS.find(x=>x.id===p.get("id"))||INFORMATIVOS[0];
+const folha=document.getElementById("folha"),sel=document.getElementById("copias");
+document.title=d.nome;document.getElementById("nome").textContent=d.nome;
+folha.style.setProperty("--razao",d.formato==="paisagem"?1.25:1);
+function montar(){const n=+sel.value;folha.className="folha c"+n;
+  folha.innerHTML=Array.from({length:n},()=>`<div class="copia"><div class="cartao-wrap">${cartao(d)}</div></div>`).join("");ajustar(folha)}
+sel.onchange=()=>aposFontes(montar);
+document.getElementById("imprimir").onclick=()=>window.print();
+aposFontes(()=>{montar();if(p.get("imprimir"))setTimeout(()=>window.print(),400)});
+</script></body></html>

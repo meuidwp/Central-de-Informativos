@@ -1,0 +1,11 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informativos para impressão</title><link rel="stylesheet" href="css/estilo.css"></head><body>
+<div class="topo-site"><h1>Informativos</h1><input id="busca" type="search" placeholder="Buscar…"></div>
+<main class="grade" id="grade"></main>
+<script src="dados/informativos.js"></script><script src="js/cartao.js"></script>
+<script>
+const grade=document.getElementById("grade");
+grade.innerHTML=INFORMATIVOS.map(d=>`<article class="lista-item" data-nome="${esc(d.nome.toLowerCase())}"><div class="cartao-wrap">${cartao(d)}</div><h3>${esc(d.nome)}</h3><a href="card.html?id=${d.id}">Abrir</a><a class="sec" href="card.html?id=${d.id}&imprimir=1">Imprimir</a></article>`).join("");
+aposFontes(()=>ajustar(grade));
+document.getElementById("busca").oninput=e=>grade.querySelectorAll(".lista-item").forEach(a=>a.hidden=!a.dataset.nome.includes(e.target.value.toLowerCase()));
+</script></body></html>
