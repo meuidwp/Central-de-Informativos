@@ -16,4 +16,4 @@ Abra `dados/informativos.js`, copie um bloco existente, troque o `id` e os texto
 No começo de `css/estilo.css`, em `:root`, estão as cores (`--azul`, `--amarelo`…) e as fontes. As fontes ficam na pasta `fonts/`, então não dependem de internet.
 
 ## Imprimir
-Abra o informativo e clique em **Imprimir**. Escolha 1, 2 ou 4 cópias por folha. No diálogo de impressão do navegador, use papel A4, margens padrão e deixe **Gráficos de plano de fundo** ligado se o navegador perguntar.
+Abra o informativo e clique em **Imprimir**. Escolha 1, 2, 4, 6 ou 12 cópias por folha (12 = 3 colunas × 4 linhas). No diálogo de impressão do navegador, use papel A4, margens padrão e deixe **Gráficos de plano de fundo** ligado se o navegador perguntar.

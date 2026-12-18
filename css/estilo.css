@@ -97,3 +97,21 @@ body{margin:0;font-family:var(--f-corpo);background:#eef1f5;color:#1d2733}
 .densa .val{--tam:5.4}
 .densa .val.texto{font-size:calc(3.6cqw*var(--e,1))}
 .densa .rot{font-size:3cqw}
+
+/* ===== escala do painel (--d) e margens seguras ===== */
+.painel{padding:calc(3.5cqw*var(--d,1)) 4cqw;gap:calc(2cqw*var(--d,1))}
+.balao{font-size:calc(3.6cqw*var(--d,1))}
+.icone{width:calc(12.5cqw*var(--d,1));height:calc(12.5cqw*var(--d,1))}
+.rot{font-size:calc(3.6cqw*var(--d,1))}
+.val{font-size:calc(var(--tam,6.6)*1cqw*var(--e,1)*var(--d,1))}
+.val.texto{font-size:calc(4.4cqw*var(--e,1)*var(--d,1))}
+.comp{font-size:calc(3.8cqw*var(--d,1))}
+.lista{font-size:calc(4.6cqw*var(--d,1))}
+.rodape{padding:0;margin:2.6cqw 10cqw 5cqw}
+.slogan{padding:0;margin:1cqw 8cqw 6cqw}
+@media print{
+  .folha.c6{grid-template-columns:repeat(2,auto)}
+  .folha.c6 .cartao-wrap{width:min(95mm,calc(90mm*var(--razao,1)))}
+  .folha.c12{grid-template-columns:repeat(3,auto)}
+  .folha.c12 .cartao-wrap{width:min(62mm,calc(62mm*var(--razao,1)))}
+}

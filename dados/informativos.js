@@ -1,5 +1,5 @@
 /* Para criar um informativo novo: copie um bloco abaixo, mude o "id" e os textos.
-   formato: "quadrado" (padrão) ou "paisagem"
+   Todos os informativos são quadrados.
    cabecalho: titulo ("\n" quebra linha), destaque (linha amarela), subtitulo, endereco, local, pin:true,
               linhas:[{t:"Texto", c:"y"(amarelo), tam:5}] (para controlar cada linha do título)
    itens[].tipo: endereco | telefone | whatsapp | email | horario  (rotulo, valor, complemento)
@@ -7,7 +7,7 @@
    Blocos que você não preencher simplesmente não aparecem. */
 window.INFORMATIVOS=[
 {
-  id:"cras-boicucanga", nome:"CRAS Boiçucanga", formato:"paisagem",
+  id:"cras-boicucanga", nome:"CRAS Boiçucanga",
   cabecalho:{titulo:"CRAS", tamanho:15, subtitulo:"Centro de Referência\nda Assistência Social", local:"Boiçucanga"},
   itens:[
     {tipo:"endereco", estilo:"destaque", valor:"Rua Sgto. Filisbino\nTeodoro da Silva, 200", complemento:"(RUA DO ATENA PRAIA HOTEL)"},

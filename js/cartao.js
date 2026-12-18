@@ -35,19 +35,27 @@ function cartao(d){
       ${i.complemento?`<div class="comp">${br(i.complemento)}</div>`:""}</div></div>`}).join("");
   const lista=(d.lista||[]).length?`<ul class="lista">${d.lista.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
   const rod=(d.rodape||[]).length?`<div class="rodape">${d.rodape.map(r=>`<div class="rl" data-ajuste>${r.rotulo?`<b>${esc(r.rotulo)}</b> `:""}${esc(r.texto)}</div>`).join("")}</div>`:"";
-  return `<div class="cartao" style="--razao:${d.formato==="paisagem"?1.25:1}">${DECO}${FAMILIA}${cab}
+  return `<div class="cartao" style="--razao:1">${DECO}${FAMILIA}${cab}
     <div class="painel">${d.horario?`<div class="balao">${br(d.horario)}</div>`:""}${lin}${lista}</div>
     ${rod}${d.slogan?`<div class="slogan" data-ajuste>${esc(d.slogan)}</div>`:""}</div>`;
 }
 
-/* reduz o texto que não couber na linha (telefones longos, títulos etc.) */
+/* Ajusta cada informativo para o texto caber sem sobrepor:
+   1) encolhe linhas largas; 2) reduz o painel (--d) até o conteúdo caber na altura */
+function fitEl(el){let e=1;el.style.setProperty("--e",1);while(el.scrollWidth>el.clientWidth+1&&e>.4){e-=.03;el.style.setProperty("--e",e.toFixed(2))}}
 function ajustar(raiz){
-  raiz.querySelectorAll(".painel").forEach(p=>{p.classList.remove("densa");if(p.scrollHeight>p.clientHeight+1)p.classList.add("densa")});
-  raiz.querySelectorAll("[data-ajuste]").forEach(el=>{
-    let e=1;el.style.setProperty("--e",1);
-    while(el.scrollWidth>el.clientWidth+1&&e>.4){e-=.03;el.style.setProperty("--e",e.toFixed(2))}
+  raiz.querySelectorAll(".topo,.rl,.slogan").forEach(fitEl);
+  raiz.querySelectorAll(".painel").forEach(p=>{
+    let d=1;
+    for(;;){
+      p.style.setProperty("--d",d.toFixed(2));
+      p.querySelectorAll(".val").forEach(fitEl);
+      if(p.scrollHeight<=p.clientHeight+1||d<=.4)break;
+      d-=.03;
+    }
   });
 }
 function aposFontes(fn){
-  Promise.all(["500","600","700","800"].map(w=>document.fonts.load(w+" 1em Montserrat")).concat([document.fonts.load("800 1em 'Barlow Semi Condensed'"),document.fonts.load("700 1em Caveat")])).then(fn,fn);
+  const l=["500","600","700","800"].map(w=>document.fonts.load(w+" 1em Montserrat")).concat([document.fonts.load("800 1em 'Barlow Semi Condensed'"),document.fonts.load("700 1em Caveat")]);
+  Promise.all(l).catch(()=>{}).then(()=>document.fonts.ready).then(fn);
 }
