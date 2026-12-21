@@ -36,7 +36,7 @@ function cartao(d){
     return `<div class="item${fone?" n":""}"><div class="icone ${i.tipo==="whatsapp"?"zap":""}">${ICONES[i.tipo]||ICONES.endereco}</div><div class="barra"></div><div class="txt">
       ${i.rotulo?`<div class="rot">${esc(i.rotulo)}</div>`:""}
       <div class="val${cls}${fone?" num":""}" data-ajuste ${i.tamanho?`style="--tam:${i.tamanho}"`:""}>${br(valor)}</div>
-      ${i.complemento?`<div class="comp">${br(i.complemento)}</div>`:""}</div></div>`}).join("");
+      ${i.complemento?`<div class="comp" data-ajuste>${br(i.complemento)}</div>`:""}</div></div>`}).join("");
   const lista=(d.lista||[]).length?`<ul class="lista">${d.lista.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
   /* modelo de agendamento: campos para escrever à mão, aviso e contatos */
   const campos=(d.campos||[]).map(f=>{
@@ -59,7 +59,7 @@ function fitEl(el){let e=1;el.style.setProperty("--e",1);while(el.scrollWidth>el
 function ajustar(raiz){
   raiz.querySelectorAll(".topo,.rl,.slogan[data-ajuste],.at,.ad,.cn").forEach(fitEl);
   raiz.querySelectorAll(".painel").forEach(p=>{
-    const vals=()=>p.querySelectorAll(".val").forEach(fitEl), cabe=()=>p.scrollHeight<=p.clientHeight+1;
+    const vals=()=>p.querySelectorAll(".val,.comp").forEach(fitEl), cabe=()=>p.scrollHeight<=p.clientHeight+1;
     p.style.setProperty("--g",1);
     let d=1;
     for(;;){p.style.setProperty("--d",d.toFixed(2));vals();if(cabe()||d<=.4)break;d-=.03}

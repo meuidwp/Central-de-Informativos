@@ -244,30 +244,59 @@ window.INFORMATIVOS=[
   ]
 },
 {
-  id:"saude-maresias-pauba", nome:"Saúde – Maresias e Paúba", categoria:"Saúde Costa Sul",
-  cabecalho:{linhas:[{t:"Saúde"},{t:"Maresias e Paúba",c:"y",tam:6.6}], tamanho:8.5, compacto:true, subtitulo:"Unidades de Saúde"},
+  id:"saude-maresias", nome:"Saúde – Maresias", categoria:"Saúde Costa Sul",
+  cabecalho:{linhas:[{t:"Saúde"},{t:"Maresias",c:"y"}], tamanho:10, compacto:true, subtitulo:"Unidades de Saúde", endereco:"Rua Sebastião Romão Cesar, 750 - Maresias"},
   itens:[
-    {tipo:"telefone", rotulo:"USF Maresias I e III", valor:"12 3865-6605", complemento:"Rua Sebastião Romão Cesar, 750"},
-    {tipo:"telefone", rotulo:"USF Maresias II", valor:"12 3865-7879", complemento:"Rua Sebastião Romão Cesar, 750"},
-    {tipo:"telefone", rotulo:"USF Paúba", valor:"12 3865-7879", complemento:"Rua Bragança Paulista, 180"}
+    {tipo:"telefone", rotulo:"USF Maresias I e III", valor:"12 3865-6605"},
+    {tipo:"telefone", rotulo:"USF Maresias II", valor:"12 3865-7879"}
   ]
 },
 {
-  id:"saude-juquehy-sahy", nome:"Saúde – Juquehy e Barra do Sahy", categoria:"Saúde Costa Sul",
-  cabecalho:{linhas:[{t:"Saúde"},{t:"Juquehy e Barra do Sahy",c:"y",tam:5.4}], tamanho:8.5, compacto:true, subtitulo:"Unidades de Saúde"},
+  id:"saude-pauba", nome:"Saúde – Paúba", categoria:"Saúde Costa Sul",
+  cabecalho:{linhas:[{t:"Saúde"},{t:"Paúba",c:"y"}], tamanho:10, compacto:true, subtitulo:"Unidades de Saúde"},
+  itens:[
+    {tipo:"telefone", rotulo:"USF Paúba", valor:"12 3865-7879"},
+    {tipo:"endereco", rotulo:"Endereço:", valor:"Rua Bragança Paulista, 180\nPaúba"}
+  ]
+},
+{
+  id:"saude-juquehy", nome:"Saúde – Juquehy", categoria:"Saúde Costa Sul",
+  cabecalho:{linhas:[{t:"Saúde"},{t:"Juquehy",c:"y"}], tamanho:10, compacto:true, subtitulo:"Unidades de Saúde"},
   itens:[
     {tipo:"telefone", rotulo:"USF Juquehy I", valor:"12 3863-2030", complemento:"Av. Benedito Isidoro de Moraes, 175"},
-    {tipo:"telefone", rotulo:"USF Juquehy II", valor:"12 3863-3084", complemento:"Rua Ladislau Serafim dos Santos, 222"},
-    {tipo:"telefone", rotulo:"USF Barra do Sahy", valor:"12 3863-7127", complemento:"Rua Zeferino Marquez, 66 - Vila Sahy"}
+    {tipo:"telefone", rotulo:"USF Juquehy II", valor:"12 3863-3084", complemento:"Rua Ladislau Serafim dos Santos, 222"}
   ]
 },
 {
-  id:"saude-camburi-una-boraceia", nome:"Saúde – Camburi, Barra do Una e Boracéia", categoria:"Saúde Costa Sul",
-  cabecalho:{linhas:[{t:"Saúde"},{t:"Camburi, Barra do Una",c:"y",tam:5.4},{t:"e Boracéia",c:"y",tam:5.4}], tamanho:8.5, compacto:true, subtitulo:"Unidades de Saúde"},
+  id:"saude-barra-do-sahy", nome:"Saúde – Barra do Sahy", categoria:"Saúde Costa Sul",
+  cabecalho:{linhas:[{t:"Saúde"},{t:"Barra do Sahy",c:"y"}], tamanho:9, compacto:true, subtitulo:"Unidades de Saúde"},
   itens:[
-    {tipo:"telefone", rotulo:"USF Camburi I e II", valor:"12 3865-3069\n12 3865-4121", complemento:"Rua Bandeirantes, 35"},
-    {tipo:"telefone", rotulo:"USF Barra do Una", valor:"12 3867-1331", complemento:"Rua Olinda, 75"},
-    {tipo:"telefone", rotulo:"USF Boracéia", valor:"12 3867-6109", complemento:"Rod. Manoel Hipólito do Rego, 764"}
+    {tipo:"telefone", rotulo:"USF Barra do Sahy", valor:"12 3863-7127"},
+    {tipo:"endereco", rotulo:"Endereço:", valor:"Rua Zeferino Marquez, 66\nVila Sahy"}
+  ]
+},
+{
+  id:"saude-camburi", nome:"Saúde – Camburi", categoria:"Saúde Costa Sul",
+  cabecalho:{linhas:[{t:"Saúde"},{t:"Camburi",c:"y"}], tamanho:10, compacto:true, subtitulo:"Unidades de Saúde", endereco:"Rua Bandeirantes, 35 - Camburi"},
+  itens:[
+    {tipo:"telefone", rotulo:"USF Camburi I", valor:"12 3865-3069"},
+    {tipo:"telefone", rotulo:"USF Camburi II", valor:"12 3865-4121"}
+  ]
+},
+{
+  id:"saude-barra-do-una", nome:"Saúde – Barra do Una", categoria:"Saúde Costa Sul",
+  cabecalho:{linhas:[{t:"Saúde"},{t:"Barra do Una",c:"y"}], tamanho:9, compacto:true, subtitulo:"Unidades de Saúde"},
+  itens:[
+    {tipo:"telefone", rotulo:"USF Barra do Una", valor:"12 3867-1331"},
+    {tipo:"endereco", rotulo:"Endereço:", valor:"Rua Olinda, 75\nBarra do Una"}
+  ]
+},
+{
+  id:"saude-boraceia", nome:"Saúde – Boracéia", categoria:"Saúde Costa Sul",
+  cabecalho:{linhas:[{t:"Saúde"},{t:"Boracéia",c:"y"}], tamanho:10, compacto:true, subtitulo:"Unidades de Saúde"},
+  itens:[
+    {tipo:"telefone", rotulo:"USF Boracéia", valor:"12 3867-6109"},
+    {tipo:"endereco", rotulo:"Endereço:", valor:"Rod. Manoel Hipólito do Rego, 764\nBoracéia"}
   ]
 }
 /* ===== AGENDAMENTO: campos "data", "hora" e "tecnico" são linhas para escrever à mão ===== */
