@@ -1,11 +1,19 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Informativo</title><link rel="stylesheet" href="css/estilo.css?v=5"></head><body>
+<title>Informativo</title><link rel="icon" href="icons/icone.svg?v=6" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png?v=6" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="favicon.ico?v=6">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=6">
+<link rel="manifest" href="manifest.json?v=6">
+<meta name="theme-color" content="#0b4a8a">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Informativos"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/estilo.css?v=6"></head><body>
 <div class="topo-site nao-imprimir"><a href="index.html">← Todos</a><h1 id="nome"></h1>
 <select id="copias"><option value="1">1 por folha</option><option value="2">2 por folha (meia folha)</option><option value="4">4 por folha</option><option value="6">6 por folha (2 × 3)</option><option value="12">12 por folha (3 colunas × 4 linhas)</option></select>
 <button id="lado" hidden>Ver verso</button><button id="imprimir">Imprimir</button></div>
 <p class="dica nao-imprimir" id="dica" hidden>Este informativo tem <b>frente e verso</b>: a 2ª página sai nas costas da 1ª. No diálogo de impressão escolha <b>frente e verso</b> e <b>virar pela borda longa</b>.</p>
 <div id="folhas"></div>
-<script src="dados/informativos.js?v=5"></script><script src="js/cartao.js?v=5"></script>
+<script src="dados/informativos.js?v=6"></script><script src="js/cartao.js?v=6"></script>
 <script>
 const p=new URLSearchParams(location.search);
 const d=INFORMATIVOS.find(x=>x.id===p.get("id"))||INFORMATIVOS[0];

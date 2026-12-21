@@ -20,3 +20,6 @@ Abra o informativo e clique em **Imprimir**. Escolha 1, 2, 4, 6 ou 12 cópias po
 
 ## Frente e verso
 Se um informativo tem `verso:{...}` no arquivo de dados (ex.: SEPEDI), a 2ª página da impressão sai nas costas da 1ª, na mesma posição de cada via. No diálogo de impressão escolha **frente e verso** e **virar pela borda longa**.
+
+## Ícone do site
+O ícone (casa com a família) aparece na aba do navegador, nos favoritos e, ao usar **Adicionar à tela inicial**, no celular. Os arquivos ficam em `icons/`, `favicon.ico` e `manifest.json`. Se trocar o ícone, aumente o número `?v=` nos links do `index.html` e do `card.html`, porque os navegadores guardam o favicon por muito tempo.
