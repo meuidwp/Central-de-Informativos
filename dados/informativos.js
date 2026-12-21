@@ -290,7 +290,7 @@ window.INFORMATIVOS=[
   cabecalho:{titulo:"Reunião (PAIF)", tamanho:9, compacto:true, subtitulo:"CRAS Boiçucanga"},
   campos:[{tipo:"data",rotulo:"Data:"},{tipo:"hora",rotulo:"Horário:"},{tipo:"tecnico",rotulo:"Técnico:"}],
   aviso:{destaque:"Comparecer com 5 minutos de antecedência"},
-  contatos:[{tipo:"telefone",valor:"12 3865-1527 / 12 3892-1568"}]
+  contatos:[{tipo:"telefone",valor:"12 3865-1527 / 12 3865-3807"}]
 },
 {
   id:"ag-oficina-condicionalidade", nome:"Agendamento – Oficina de Condicionalidade", categoria:"Agendamento", copias:4,
