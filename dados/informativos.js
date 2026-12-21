@@ -30,7 +30,7 @@ window.INFORMATIVOS=[
 },
 {
   id:"cadastro-unico", nome:"Cadastro Único – Centro",
-  cabecalho:{titulo:"Contato", tamanho:12, subtitulo:"Cadastro Único", local:"Centro"},
+  cabecalho:{titulo:"Cadastro\nÚnico", tamanho:10, subtitulo:"Contato", local:"Centro"},
   itens:[
     {tipo:"endereco", valor:"Rua Capitão Luiz Soares, Nº 218,\nCentro, São Sebastião"},
     {tipo:"telefone", rotulo:"Telefone:", valor:"12 3893-2111"},
@@ -172,7 +172,7 @@ window.INFORMATIVOS=[
 ,
 {
   id:"cadastro-unico-boicucanga", nome:"Cadastro Único – Boiçucanga",
-  cabecalho:{titulo:"Contato", tamanho:12, subtitulo:"Cadastro Único", local:"Boiçucanga"},
+  cabecalho:{titulo:"Cadastro\nÚnico", tamanho:10, subtitulo:"Contato", local:"Boiçucanga"},
   itens:[
     {tipo:"endereco", valor:"Rua Sgto. Filisbino\nTeodoro da Silva, 200", complemento:"(Rua do Atena Praia Hotel)"},
     {tipo:"telefone", rotulo:"Telefone:", valor:"12 3892-1568"},
