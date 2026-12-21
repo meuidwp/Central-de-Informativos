@@ -49,8 +49,8 @@ function cartao(d){
   const contatos=(d.contatos||[]).length?`<div class="contatos">${d.contatos.map(i=>`<div class="ct"><div class="icone ${i.tipo==="whatsapp"?"zap":""}">${ICONES[i.tipo]}</div><div class="cn" data-ajuste>${esc(i.valor)}</div></div>`).join("")}</div>`:"";
   const rod=(d.rodape||[]).length?`<div class="rodape">${d.rodape.map(r=>`<div class="rl" data-ajuste>${r.rotulo?`<b>${esc(r.rotulo)}</b> `:""}${esc(r.texto)}</div>`).join("")}</div>`:"";
   return `<div class="cartao" style="--razao:1">${DECO}${FAMILIA}${cab}
-    <div class="painel${d.campos?" ag":""}">${d.horario?`<div class="balao">${br(d.horario)}</div>`:""}${campos}${lin}${lista}</div>${aviso}${contatos}
-    ${rod}${d.slogan?(d.slogan.length>52?`<div class="slogan quebra">${esc(d.slogan)}</div>`:`<div class="slogan" data-ajuste>${esc(d.slogan)}</div>`):""}</div>`;
+    <div class="painel${d.campos?" ag":""}${(rod||d.slogan||aviso||contatos)?"":" solto"}">${(d.intro||d.horario)?`<div class="balao">${br(d.intro||d.horario)}</div>`:""}${campos}${lin}${lista}</div>${aviso}${contatos}
+    ${rod}${d.slogan?(d.slogan.length>44?`<div class="slogan quebra">${esc(d.slogan)}</div>`:`<div class="slogan" data-ajuste>${esc(d.slogan)}</div>`):""}</div>`;
 }
 
 /* Ajusta cada informativo para o texto caber sem sobrepor:

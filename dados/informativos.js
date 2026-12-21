@@ -4,6 +4,7 @@
               linhas:[{t:"Texto", c:"y"(amarelo), tam:5}] (para controlar cada linha do título)
    itens[].tipo: endereco | telefone | whatsapp | email | horario  (rotulo, valor, complemento)
    categoria: "Agendamento" agrupa na página inicial; copias: quantas por folha ao abrir a impressão (1, 2, 4, 6 ou 12)
+   verso: {mesma estrutura} = 2ª página da impressão, nas costas da frente
    lista: ["item", ...]   horario: balão azul   rodape: [{rotulo,texto}]   slogan: frase manuscrita no fim
    Blocos que você não preencher simplesmente não aparecem. */
 window.INFORMATIVOS=[
@@ -28,7 +29,7 @@ window.INFORMATIVOS=[
   rodape:[{rotulo:"E-mail:", texto:"agiliza-pmss@saosebastiao.sp.gov.br"}]
 },
 {
-  id:"cadastro-unico", nome:"Cadastro Único (Centro)",
+  id:"cadastro-unico", nome:"Cadastro Único – Centro",
   cabecalho:{titulo:"Contato", tamanho:12, subtitulo:"Cadastro Único", local:"Centro"},
   itens:[
     {tipo:"endereco", valor:"Rua Capitão Luiz Soares, Nº 218,\nCentro, São Sebastião"},
@@ -70,7 +71,7 @@ window.INFORMATIVOS=[
   id:"defensoria-publica", nome:"Defensoria Pública",
   cabecalho:{titulo:"Defensoria\nPública"},
   itens:[
-    {tipo:"telefone", valor:"12 3893-3300"},
+    {tipo:"telefone", valor:"12 3893-3300\n0800 773 4340"},
     {tipo:"endereco", valor:"Rua Ipiranga, 50 - Centro\nSão Sebastião - SP\nCEP 11608-606"}
   ],
   slogan:"São Sebastião"
@@ -138,7 +139,13 @@ window.INFORMATIVOS=[
     {tipo:"endereco", valor:"Vereador Mário Olegário\nLeite, 121 - Centro"},
     {tipo:"whatsapp", valor:"12 3892-4890"}
   ],
-  slogan:"sepedi@saosebastiao.sp.gov.br"
+  slogan:"sepedi@saosebastiao.sp.gov.br",
+  copias:4,
+  /* verso: sai na 2ª página, nas costas do informativo de contato (imprimir frente e verso) */
+  verso:{
+    cabecalho:{linhas:[{t:"Documentos"},{t:"necessários",c:"y"}], tamanho:8, compacto:true, endereco:"SEPEDI – para seu atendimento compareça com:"},
+    lista:["RG","CPF","Cartão SUS","Comprovante de residência no nome do responsável","Comprovante de renda","Laudo médico atualizado há no máximo 6 meses"]
+  }
 },
 {
   id:"transporte-sesau", nome:"Transporte SESAU",
@@ -162,7 +169,107 @@ window.INFORMATIVOS=[
   lista:["Carteira de Vacinação;","R.G. da mãe e da criança;","Nº NIS da mãe e da criança;","Comp. de residência;","Peso e altura atual da criança."],
   slogan:"Após avaliação social seu pedido será atendido conforme surgimento de vaga."
 }
-
+,
+{
+  id:"cadastro-unico-boicucanga", nome:"Cadastro Único – Boiçucanga",
+  cabecalho:{titulo:"Contato", tamanho:12, subtitulo:"Cadastro Único", local:"Boiçucanga"},
+  itens:[
+    {tipo:"endereco", valor:"Rua Sgto. Filisbino\nTeodoro da Silva, 200", complemento:"(Rua do Atena Praia Hotel)"},
+    {tipo:"telefone", rotulo:"Telefone:", valor:"12 3892-1568"},
+    {tipo:"whatsapp", rotulo:"WhatsApp:", valor:"12 99211-7483"}
+  ],
+  slogan:"Cadastro Único, juntos por uma comunidade mais forte!"
+},
+{
+  id:"caps-i", nome:"CAPS I – Topolândia",
+  cabecalho:{titulo:"CAPS I", tamanho:12, subtitulo:"Centro de Atenção\nPsicossocial", local:"Topolândia"},
+  itens:[
+    {tipo:"endereco", rotulo:"Endereço:", valor:"Rua Antônio Pereira da Silva,\ns/nº - Topolândia"},
+    {tipo:"telefone", rotulo:"Telefones:", valor:"12 3892-3470\n12 3892-1835"}
+  ],
+  slogan:"CAPS I, juntos por uma comunidade mais forte!"
+},
+{
+  id:"caps-infantil", nome:"CAPS Infantil – Centro",
+  cabecalho:{titulo:"CAPS Infantil", tamanho:10, subtitulo:"Centro de Atenção\nPsicossocial", local:"Centro"},
+  itens:[
+    {tipo:"endereco", rotulo:"Endereço:", valor:"Rua João Cupertino Santos, 58\nCentro"},
+    {tipo:"telefone", rotulo:"Telefone:", valor:"12 3893-0900"}
+  ],
+  slogan:"CAPS Infantil, juntos por uma comunidade mais forte!"
+},
+{
+  id:"sesau", nome:"SESAU – Secretaria de Saúde",
+  cabecalho:{titulo:"SESAU", tamanho:12, subtitulo:"Secretaria Municipal de Saúde"},
+  itens:[
+    {tipo:"telefone", rotulo:"Telefone:", valor:"(12) 3891-3469"},
+    {tipo:"telefone", rotulo:"Ouvidoria Saúde:", valor:"0800 770 0029"},
+    {tipo:"horario", valor:"Atendimento das 8h às 17h,\nde segunda a sexta-feira"}
+  ]
+},
+{
+  id:"cip-costa-sul", nome:"CIP Costa Sul",
+  cabecalho:{titulo:"CIP\nCosta Sul", tamanho:10},
+  itens:[{tipo:"whatsapp", rotulo:"WhatsApp:", valor:"12 98828 1511"}]
+},
+{
+  id:"siga-antenado", nome:"Siga Antenado",
+  cabecalho:{titulo:"Siga\nAntenado", tamanho:10},
+  itens:[{tipo:"telefone", rotulo:"Telefone:", valor:"0800 729 2404"}]
+},
+/* ===== SAÚDE – COSTA SUL (fonte: fspss.org.br/unidades) ===== */
+{
+  id:"saude-hospital-costa-sul", nome:"Saúde – Hospital da Costa Sul", categoria:"Saúde Costa Sul",
+  cabecalho:{titulo:"Hospital da", destaque:"Costa Sul", tamanho:10, local:"Boiçucanga"},
+  itens:[
+    {tipo:"endereco", rotulo:"Endereço:", valor:"Rua Imperatriz, 39\nBoiçucanga"},
+    {tipo:"telefone", rotulo:"Telefone:", valor:"12 3865-2040"}
+  ]
+},
+{
+  id:"saude-boicucanga", nome:"Saúde – Boiçucanga (UBS e USF)", categoria:"Saúde Costa Sul",
+  cabecalho:{linhas:[{t:"Saúde"},{t:"Boiçucanga",c:"y"}], tamanho:8.5, compacto:true, subtitulo:"Unidades de Saúde", endereco:"Rua Tropicanga, 22 - Boiçucanga"},
+  itens:[
+    {tipo:"telefone", rotulo:"Centro de Saúde Dr. Arno Sens", valor:"12 3865-1532"},
+    {tipo:"telefone", rotulo:"USF Boiçucanga I", valor:"12 3865-4103"},
+    {tipo:"telefone", rotulo:"USF Boiçucanga II / UBS", valor:"12 3865-3877"}
+  ]
+},
+{
+  id:"saude-reabilitacao-ciama-boicucanga", nome:"Saúde – Reabilitação e CIAMA Boiçucanga", categoria:"Saúde Costa Sul",
+  cabecalho:{linhas:[{t:"Saúde"},{t:"Boiçucanga",c:"y"}], tamanho:8.5, compacto:true, subtitulo:"Reabilitação e Aleitamento", endereco:"Av. Walkir Vergani, 878 - 1º andar\nBoiçucanga"},
+  itens:[
+    {tipo:"telefone", rotulo:"Centro de Reabilitação", valor:"12 3865-4008 / 12 99793-8986"},
+    {tipo:"telefone", rotulo:"CIAMA (Aleitamento Materno)", valor:"12 3865-8087"}
+  ]
+},
+{
+  id:"saude-maresias-pauba", nome:"Saúde – Maresias e Paúba", categoria:"Saúde Costa Sul",
+  cabecalho:{linhas:[{t:"Saúde"},{t:"Maresias e Paúba",c:"y",tam:6.6}], tamanho:8.5, compacto:true, subtitulo:"Unidades de Saúde"},
+  itens:[
+    {tipo:"telefone", rotulo:"USF Maresias I e III", valor:"12 3865-6605", complemento:"Rua Sebastião Romão Cesar, 750"},
+    {tipo:"telefone", rotulo:"USF Maresias II", valor:"12 3865-7879", complemento:"Rua Sebastião Romão Cesar, 750"},
+    {tipo:"telefone", rotulo:"USF Paúba", valor:"12 3865-7879", complemento:"Rua Bragança Paulista, 180"}
+  ]
+},
+{
+  id:"saude-juquehy-sahy", nome:"Saúde – Juquehy e Barra do Sahy", categoria:"Saúde Costa Sul",
+  cabecalho:{linhas:[{t:"Saúde"},{t:"Juquehy e Barra do Sahy",c:"y",tam:5.4}], tamanho:8.5, compacto:true, subtitulo:"Unidades de Saúde"},
+  itens:[
+    {tipo:"telefone", rotulo:"USF Juquehy I", valor:"12 3863-2030", complemento:"Av. Benedito Isidoro de Moraes, 175"},
+    {tipo:"telefone", rotulo:"USF Juquehy II", valor:"12 3863-3084", complemento:"Rua Ladislau Serafim dos Santos, 222"},
+    {tipo:"telefone", rotulo:"USF Barra do Sahy", valor:"12 3863-7127", complemento:"Rua Zeferino Marquez, 66 - Vila Sahy"}
+  ]
+},
+{
+  id:"saude-camburi-una-boraceia", nome:"Saúde – Camburi, Barra do Una e Boracéia", categoria:"Saúde Costa Sul",
+  cabecalho:{linhas:[{t:"Saúde"},{t:"Camburi, Barra do Una",c:"y",tam:5.4},{t:"e Boracéia",c:"y",tam:5.4}], tamanho:8.5, compacto:true, subtitulo:"Unidades de Saúde"},
+  itens:[
+    {tipo:"telefone", rotulo:"USF Camburi I e II", valor:"12 3865-3069\n12 3865-4121", complemento:"Rua Bandeirantes, 35"},
+    {tipo:"telefone", rotulo:"USF Barra do Una", valor:"12 3867-1331", complemento:"Rua Olinda, 75"},
+    {tipo:"telefone", rotulo:"USF Boracéia", valor:"12 3867-6109", complemento:"Rod. Manoel Hipólito do Rego, 764"}
+  ]
+}
 /* ===== AGENDAMENTO: campos "data", "hora" e "tecnico" são linhas para escrever à mão ===== */
 ,{
   id:"ag-atendimento-acolhida", nome:"Agendamento – Atendimento Acolhida", categoria:"Agendamento", copias:4,

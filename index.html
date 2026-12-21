@@ -1,11 +1,11 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Informativos para impressão</title><link rel="stylesheet" href="css/estilo.css?v=4"></head><body>
+<title>Informativos para impressão</title><link rel="stylesheet" href="css/estilo.css?v=5"></head><body>
 <div class="topo-site"><h1>Informativos</h1><input id="busca" type="search" placeholder="Buscar…"></div>
 <main class="grade" id="grade"></main>
-<script src="dados/informativos.js?v=4"></script><script src="js/cartao.js?v=4"></script>
+<script src="dados/informativos.js?v=5"></script><script src="js/cartao.js?v=5"></script>
 <script>
 const grade=document.getElementById("grade");
-const item=d=>`<article class="lista-item" data-nome="${esc(d.nome.toLowerCase())}"><div class="cartao-wrap">${cartao(d)}</div><h3>${esc(d.nome)}</h3><a href="card.html?id=${d.id}">Abrir</a><a class="sec" href="card.html?id=${d.id}&imprimir=1">Imprimir</a></article>`;
+const item=d=>`<article class="lista-item" data-nome="${esc(d.nome.toLowerCase())}"><div class="cartao-wrap">${cartao(d)}</div><h3>${esc(d.nome)}${d.verso?" <small>· frente e verso</small>":""}</h3><a href="card.html?id=${d.id}">Abrir</a><a class="sec" href="card.html?id=${d.id}&imprimir=1">Imprimir</a></article>`;
 const grupos={};INFORMATIVOS.forEach(d=>(grupos[d.categoria||"Contatos"]=grupos[d.categoria||"Contatos"]||[]).push(d));
 grade.innerHTML=Object.entries(grupos).map(([g,l])=>`<h2 class="grupo">${esc(g)}</h2>`+l.map(item).join("")).join("");
 aposFontes(()=>ajustar(grade));

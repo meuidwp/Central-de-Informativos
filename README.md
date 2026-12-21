@@ -17,3 +17,6 @@ No começo de `css/estilo.css`, em `:root`, estão as cores (`--azul`, `--amarel
 
 ## Imprimir
 Abra o informativo e clique em **Imprimir**. Escolha 1, 2, 4, 6 ou 12 cópias por folha (12 = 3 colunas × 4 linhas). No diálogo de impressão do navegador, use papel A4, margens padrão e deixe **Gráficos de plano de fundo** ligado se o navegador perguntar.
+
+## Frente e verso
+Se um informativo tem `verso:{...}` no arquivo de dados (ex.: SEPEDI), a 2ª página da impressão sai nas costas da 1ª, na mesma posição de cada via. No diálogo de impressão escolha **frente e verso** e **virar pela borda longa**.
